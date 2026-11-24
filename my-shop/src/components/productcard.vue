@@ -69,7 +69,6 @@ defineProps({
   font-weight: 600;
   cursor: pointer;
   width: 100%;
-  transition: background-color 0.2s ease;
 }
 
 .by-button:hover {

@@ -1,19 +1,19 @@
 <template>
   <img alt="Vue logo" src="./assets/logo.png">
-<ProductCard
-name="Українська вишиванка"
-description="Стильна вишиванка з традиційним орнаментами"
-price="1500"
-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:
-ANd9GcSCrKn_Ds5Odt9WJTjZWh47MBe6HY6WowLDwCIG140a3w&s=10"
-/>
+<ProductList/>
+<ReviewsComponent/>
+<ComponentFooter/>
 </template>
 <script>
-import ProductCard from './components/ProductCard.vue';
+import ComponentFooter from './components/ComponentFooter.vue';
+import ProductList from './components/ProductList.vue';
+import ReviewsComponent from './components/ReviewsComponent.vue';
 export default {
   name: 'App',
   components: {
-  ProductCard
+  ProductList,
+  ReviewsComponent,
+  ComponentFooter,
   }
 }
 </script>
@@ -24,6 +24,7 @@ export default {
   -moz-osx-font-smoothing: grayscale;
   color: #2c3e50;
   margin-top: 60px;
+  background-color: rgb(89, 60, 116);
 
 
   display: flex;
