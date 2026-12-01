@@ -19,7 +19,7 @@ export default {
   -moz-osx-font-smoothing: grayscale;
   color: #2c3e50;
   margin-top: 60px;
-  background-color: rgb(47, 23, 70);
+  background-color: #471616;
 
 
   display: flex;
