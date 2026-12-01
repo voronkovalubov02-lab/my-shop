@@ -20,7 +20,7 @@ defineProps({
 
 <style scoped>
 .product_card {
-  background-color: #ffffff;
+  background-color: #1a0808;
   border-radius: 16px;
   padding: 20px;
   width: 280px;
@@ -41,7 +41,7 @@ defineProps({
 
 .product_card h2 {
   font-size: 20px;
-  color: #2c3e50;
+  color: #c30000;
   margin: 0 0 8px 0;
   font-weight: 600;
 }

@@ -64,8 +64,8 @@ table {
 }
 th,
 td {
-  background-color: rgb(101, 69, 132);
-  color: #b0b0b0;
+  background-color: #1a0808;
+  color: #c30000;
   padding: 6px 10px;
 }
 </style>
