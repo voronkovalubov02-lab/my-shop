@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 
 import AdminDashboard from './pages/AdminDashboard.vue'
 import ManageProducts from './pages/ManageProducts.vue'
@@ -24,8 +24,8 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory('/my-shop/'),
+  history: createWebHashHistory(process.env.BASE_URL),
   routes,
 })
 
-export default router;
+export default router
