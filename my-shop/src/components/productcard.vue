@@ -1,21 +1,35 @@
 <template>
-<div class="product_card">
-<img  :src="image" alt="name" class="product-image"> 
-<h2>{{ name }}</h2>
-<p>{{ description }}</p>
-<p class="price">{{ price}} грн</p>
-<button class="by-button">Купити</button>
-</div>
+  <div class="product_card">
+    <img :src="image" :alt="name" class="product-image" />
+    <h2>{{ name }}</h2>
+    <p>{{ description }}</p>
+    <p class="price">{{ price }} грн</p>
+    <button class="by-button" @click="handleAddToCart">Купити</button>
+  </div>
 </template>
 
 <script setup>
-/* eslint-disable no-undef */
-defineProps({
+/* global defineProps */
+import { inject } from 'vue';
+
+const props = defineProps({
   name: String,
   description: String,
   price: Number,
-  image: String
-})
+  image: String,
+});
+
+const addToCart = inject("addToCart");
+
+function handleAddToCart() {
+  if (addToCart) {
+    addToCart({
+      name: props.name,
+      price: props.price,
+      image: props.image,
+    });
+  }
+}
 </script>
 
 <style scoped>
@@ -31,6 +45,7 @@ defineProps({
   text-align: center;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+
 .product-image {
   width: 100%;
   height: 200px;
@@ -55,12 +70,12 @@ defineProps({
 .price {
   font-size: 22px;
   font-weight: 700;
-  color: #8b0000; 
+  color: #8b0000;
   margin: 0 0 16px 0;
 }
 
 .by-button {
-  background-color: #a91d22; 
+  background-color: #a91d22;
   color: white;
   border: none;
   border-radius: 8px;
@@ -72,6 +87,6 @@ defineProps({
 }
 
 .by-button:hover {
-  background-color: #801217; 
+  background-color: #801217;
 }
 </style>
