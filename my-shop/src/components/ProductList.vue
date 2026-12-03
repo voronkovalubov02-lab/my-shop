@@ -34,4 +34,5 @@ export default {
   gap: 20px;
   justify-content: center;
 }
+
 </style>

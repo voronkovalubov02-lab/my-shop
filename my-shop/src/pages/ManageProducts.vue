@@ -125,4 +125,7 @@ h1 {
   background: #1a0808;
   color: #c30000;
 }
+.search-input:focus{
+  border: 4px solid #e00505;
+}
 </style>
