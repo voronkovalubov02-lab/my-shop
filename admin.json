@@ -1,4 +1,20 @@
-users = {
-    {username:"admin","password":"12345"},
-    {username:"user","password":"qwerty"}
-}
+[
+  {
+    "username": "Michael Kaiser",
+    "password": "1234",
+    "name": "Michael Kaiser",
+    "role": "Адміністратор",
+    "phone": "+380 00 000 00 00",
+    "email": "admin@gmail.com",
+    "photo": "/images/admin.png"
+  },
+  {
+    "username": "user",
+    "password": "qwerty",
+    "name": "Звичайний Користувач",
+    "role": "Користувач",
+    "phone": "+380 00 000 00 01",
+    "email": "user@gmail.com",
+    "photo": ""
+  }
+]
