@@ -125,17 +125,19 @@ export default {
 
 <style scoped>
 .search-page {
+  width: 100%;
   max-width: 1100px;
   margin: 0 auto;
   padding: 20px;
   font-family: Arial, sans-serif;
   text-align: center;
+  box-sizing: border-box;
 }
 
 h1 {
   font-size: 26px;
   color: #c30000;
-  margin-bottom: 16px;
+  margin: 0 0 16px 0;
 }
 
 .search-input {
@@ -144,14 +146,31 @@ h1 {
   padding: 10px 14px;
   margin-bottom: 24px;
   font-size: 16px;
-  border: 4px solid #6f1515;
+  border: 2px solid #8b1414;
   border-radius: 8px;
   outline: none;
   background: #1a0808;
-  color: #c30000;
+  color: #ffffff;
+  box-sizing: border-box;
 }
 
-.search-input:focus {
-  border: 4px solid #e00505;
+.search-input::placeholder {
+  color: #c9a7a7;
+}
+
+@media (max-width: 600px) {
+  .search-page {
+    padding: 14px 12px;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .search-input {
+    margin-bottom: 18px;
+    font-size: 15px;
+  }
 }
 </style>

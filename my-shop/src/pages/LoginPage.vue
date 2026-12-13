@@ -1,15 +1,16 @@
 <template>
-    <div class="Login-conteiner">
-        <h2 >Авторізація</h2>
-        <input v-model="username" type="text" placeholder="Логін">
-        <input  v-model="password"  type="password" placeholder="Пароль">
-        <button v-on:click="login">Увійти</button>
-        <p v-if="message" class="error">{{ message }}</p>
-    </div>
+  <div class="login-container">
+    <h2>Авторизація</h2>
+    <input v-model="username" type="text" placeholder="Логін" />
+    <input v-model="password" type="password" placeholder="Пароль" />
+    <button v-on:click="login">Увійти</button>
+    <p v-if="message" class="error">{{ message }}</p>
+  </div>
 </template>
 
 <script>
 export default {
+  name: "LoginPage",
   data() {
     return {
       username: "",
@@ -20,9 +21,9 @@ export default {
   },
   async mounted() {
     try {
-      const response = await fetch('/admin.json');
+      const response = await fetch("/admin.json");
       if (!response.ok) {
-        throw new Error('HTTP error: ' + response.status);
+        throw new Error("HTTP error: " + response.status);
       }
       this.users = await response.json();
     } catch (error) {
@@ -30,43 +31,49 @@ export default {
       this.message = "Помилка сервера. Спробуйте пізніше.";
     }
   },
-  methods:{
-    login:function(){
-        if(!this.username || !this.password){
-            this.message = "Введіть логін та пароль!";
-            return;
-        }
+  methods: {
+    login() {
+      this.message = "";
 
-        const user = this.users.find(function(u){
-            return u.username === this.username && u.password === this.password;
-        }.bind(this));
+      if (!this.username || !this.password) {
+        this.message = "Введіть логін та пароль!";
+        return;
+      }
 
-        if(user){
-            localStorage.setItem('authUser', this.username);
-            this.$router.push('/profile');
+      const user = this.users.find(
+        (u) => u.username === this.username && u.password === this.password
+      );
 
-        }
+      if (user) {
+        localStorage.setItem("authUser", user.username);
+        window.dispatchEvent(new Event("auth-changed"));
+        this.$router.push("/admin/products");
+      } else {
+        this.message = "Невірний логін або пароль!";
+      }
     }
   }
 };
 </script>
 
 <style scoped>
-.Login-conteiner {
+.login-container {
   width: 300px;
-  margin: 50px auto;
+  max-width: 92%;
+  margin: 40px auto;
   padding: 20px;
   background-color: #1a0808;
   border: 1px solid #8b0000;
   color: #ffffff;
+  box-sizing: border-box;
 }
 
-.Login-conteiner h2 {
+.login-container h2 {
   margin: 0 0 15px 0;
   text-align: center;
 }
 
-.Login-conteiner input {
+.login-container input {
   display: block;
   width: 100%;
   margin-bottom: 10px;
@@ -78,13 +85,14 @@ export default {
   outline: none;
 }
 
-.Login-conteiner button {
+.login-container button {
   width: 100%;
   padding: 8px;
   background-color: #c30000;
   border: none;
   color: #ffffff;
   cursor: pointer;
+  box-sizing: border-box;
 }
 
 .error {
