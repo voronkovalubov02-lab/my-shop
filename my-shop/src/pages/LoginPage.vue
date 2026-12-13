@@ -21,7 +21,7 @@ export default {
   },
   async mounted() {
     try {
-      const response = await fetch("/admin.json");
+      const response = await fetch(`${process.env.BASE_URL}admin.json`);
       if (!response.ok) {
         throw new Error("HTTP error: " + response.status);
       }
@@ -34,14 +34,15 @@ export default {
   methods: {
     login() {
       this.message = "";
+      const cleanUsername = this.username.trim();
 
-      if (!this.username || !this.password) {
+      if (!cleanUsername || !this.password) {
         this.message = "Введіть логін та пароль!";
         return;
       }
 
       const user = this.users.find(
-        (u) => u.username === this.username && u.password === this.password
+        (u) => u.username === cleanUsername && u.password === this.password
       );
 
       if (user) {

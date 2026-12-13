@@ -43,7 +43,7 @@
 </template>
 
 <script>
-const DEFAULT_LOGO = "/logo.png";
+const DEFAULT_LOGO = `${process.env.BASE_URL}logo.png`;
 
 export default {
   name: "ProfilePages",
@@ -68,7 +68,7 @@ export default {
         return;
       }
 
-      const response = await fetch("/admin.json");
+      const response = await fetch(`${process.env.BASE_URL}admin.json`);
       if (!response.ok) {
         throw new Error("HTTP помилка: " + response.status);
       }

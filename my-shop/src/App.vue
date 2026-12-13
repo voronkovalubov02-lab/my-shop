@@ -18,7 +18,7 @@
 <script>
 import ComponentFooter from './components/ComponentFooter.vue';
 
-const DEFAULT_LOGO = '/logo.png';
+const DEFAULT_LOGO = `${process.env.BASE_URL}logo.png`;
 
 export default {
   name: 'App',
